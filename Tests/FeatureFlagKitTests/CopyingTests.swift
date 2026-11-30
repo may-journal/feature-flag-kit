@@ -55,9 +55,11 @@ extension FeatureFlagKitTests {
         }
 
         @Test func test0017_4() {
+            // The child goes off first and its parent next.
             let store = FlagStore.isolated()
             store.set(false, for: ExampleFlags.daySuggestions)
             store.set(false, for: ExampleFlags.suggestions)
+            #expect(!store[ExampleFlags.daySuggestions])
             let arguments = store.launchArguments(for: ExampleFlags.groupCatalog)
             let launched = FlagStore.isolated(
                 arguments: arguments + FlagEncoding.arguments(ExampleFlags.suggestions, true))
@@ -66,6 +68,7 @@ extension FeatureFlagKitTests {
         }
 
         @Test func test0017_5() async throws {
+            // The value holds a semicolon plus a dollar sign.
             let greeting = Flag("greeting", default: "Hello", title: "Greeting")
             let store = FlagStore.isolated()
             store.set("a;rm $HOME", for: greeting)

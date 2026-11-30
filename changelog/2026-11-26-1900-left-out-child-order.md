@@ -6,4 +6,4 @@
 - Fix: the copied line puts single quotes around a value with a shell character.
 - Docs: FlagStore, the code view and the user journey list an off parent before the build in the store's order.
 - Docs: the user journey names the copied line.
-- Docs: requirements 0016 and 0017 name their acceptances and number their GIVEN, WHEN and THEN items.
+- Docs: requirements 0016 and 0017 name their acceptances and number their GIVEN, WHEN and THEN items, with no lowercase keyword inside a step.

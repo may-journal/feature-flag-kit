@@ -57,6 +57,7 @@ extension FeatureFlagKitTests {
             store.set(true, for: ExampleFlags.onThisDay)
             let (screen, user) = try render(store, query: "zzz")
             try await user.sees(.text("No flags match"))
+            #expect(store.resolve(ExampleFlags.onThisDay).origin != .compiledDefault)
             try await user.taps(.button("Reset all"))
             try await user.taps(.button("Reset all"))
             #expect(store.resolve(ExampleFlags.onThisDay).origin == .compiledDefault)

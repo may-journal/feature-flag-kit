@@ -128,7 +128,7 @@ enum FlagDebugStory {
     FlagDebugStory.screen(FlagDebugStory.edited, confirmsReset: true)
 }
 
-#Preview("0013.4 Debug screen: light beside dark") {
+#Preview("0013.4 Debug screen: two labeled columns") {
     FlagDebugStory.screen(.isolated())
 }
 #endif

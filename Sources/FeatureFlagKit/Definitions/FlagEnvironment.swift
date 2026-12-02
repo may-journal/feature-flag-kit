@@ -43,9 +43,9 @@ public enum FlagEnvironmentSource: String, Sendable, Hashable, CustomStringConve
     case infoPlist = "Info.plist"
     /// An Info.plist value that names no environment, such as an unset build setting.
     case unknownInfoPlistValue = "an Info.plist value it doesn't know"
-    /// No key, in a build compiled with `DEBUG`.
+    /// Applies when no key is set, in a build compiled with `DEBUG`.
     case debugBuild = "a Debug build"
-    /// No key, in a build compiled without `DEBUG`.
+    /// Applies when no key is set, in a build compiled without `DEBUG`.
     case releaseBuild = "a release build"
     /// Code that made the store, such as a test.
     case app = "the app"

@@ -39,7 +39,7 @@ extension FeatureFlagKitTests {
             try await user.sees(.text("Light"))
             try await user.sees(.text("Dark"))
             let spoken = await user.reads().map(\.spoken)
-            #expect(spoken.filter { $0.hasPrefix("Environment") }.count == 2)
+            #expect(spoken.filter { $0.hasPrefix("Environment") }.count == 2, "two environments")
             try screen.close()
         }
     }

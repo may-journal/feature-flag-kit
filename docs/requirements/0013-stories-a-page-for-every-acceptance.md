@@ -34,3 +34,4 @@ acceptances in the requirement docs
       1. WHEN the page draws the screen
          1. THEN it labels a light column
          2. THEN it labels a dark column
+         3. THEN it names the build environment in each column

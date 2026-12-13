@@ -3,6 +3,22 @@ import SwiftUI
 
 /// Names the build's environment, then lists each flag it ships with its value, layer and expiry
 /// day, plus "Reset all". The app opens it however it likes, such as from a hidden gesture.
+///
+/// ```swift
+/// // A Bool flag gets a toggle for the user's layer, which the row names "user setting".
+/// // A number or text flag gets a field, and a CaseIterable enum a button per choice.
+/// // Each control is disabled, with the reason, while a launch argument or environment
+/// // variable sets the flag. "Reset all" asks first, then clears every user setting.
+/// @State private var showsFlags = false
+///
+/// var body: some View {
+///     content
+///         .onLongPressGesture(minimumDuration: 3) { showsFlags = true }
+///         .sheet(isPresented: $showsFlags) {
+///             NavigationStack { FlagDebugView(catalog: AppFlags.catalog) }
+///         }
+/// }
+/// ```
 public struct FlagDebugView: View {
     private let catalog: FlagCatalog
     /// The environment's store, watched so any flag's change redraws the screen.

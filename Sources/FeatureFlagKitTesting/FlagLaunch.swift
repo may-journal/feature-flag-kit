@@ -16,6 +16,27 @@ public struct FlagOverride: Sendable, Equatable {
 }
 
 /// Turns flag overrides into what a launch carries.
+///
+/// ```swift
+/// // Add FeatureFlagKitTesting to test targets only; it alone imports XCTest. Give each unit
+/// // test a fresh store, with toggles held in memory, and force a flag as a launch would.
+/// let flags = FlagStore.isolated(
+///     arguments: FlagLaunch.arguments(.set(AppFlags.onThisDay, true)))
+/// let fromEnvironment = FlagStore.isolated(
+///     environment: FlagLaunch.environment(.set(AppFlags.onThisDay, true)))
+///
+/// // A launch overwrites its arguments, so append the overrides to the test's own.
+/// // overrideFlags and overrideFlagsInEnvironment keep what is already set.
+/// let app = XCUIApplication()
+/// app.launchArguments = ["-uiTesting"]
+/// app.overrideFlags(.set(AppFlags.onThisDay, true), .set(AppFlags.gridColumns, 4))
+/// app.overrideFlagsInEnvironment(.set(AppFlags.onThisDay, true))
+/// app.launch()
+///
+/// // With apple-ui-testing-library, concatenate before the launch.
+/// session.launch(
+///     arguments: ["-uiTesting"] + FlagLaunch.arguments(.set(AppFlags.onThisDay, true)))
+/// ```
 public enum FlagLaunch {
     /// The launch arguments for every override, to append to a launch's own.
     public static func arguments(_ overrides: FlagOverride...) -> [String] {

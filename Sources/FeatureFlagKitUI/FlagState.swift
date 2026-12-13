@@ -6,6 +6,18 @@ import SwiftUI
 ///
 /// ```swift
 /// @FlagState(AppFlags.onThisDay) private var onThisDay
+///
+/// // The view redraws when the toggle changes, from any store over the same settings, and a
+/// // child redraws when its parent changes. $child binds the child's own setting, so Settings
+/// // shows it even while the parent is off. Set `.environment(\.flagStore, .isolated())` to
+/// // give a preview or test its own store.
+/// if onThisDay { OnThisDayRow() }
+/// Toggle("On This Day", isOn: $onThisDay)   // writes the user's toggle
+///
+/// // The wrapper says whether the flag ships in this build, so Settings can hide the toggle.
+/// if _onThisDay.isAvailable {
+///     Toggle("On This Day", isOn: $onThisDay)
+/// }
 /// ```
 @MainActor @propertyWrapper
 public struct FlagState<Value: FlagValue>: @MainActor DynamicProperty {

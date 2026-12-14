@@ -15,6 +15,8 @@ import SwiftUI
 /// // The system's search field keeps the rows whose title or name holds the text in any case.
 /// // A matching child keeps its parent's row above it, and with no match the list says
 /// // "No flags match". `FlagCatalog.grouped(matching:)` returns the same rows in code.
+/// // When `FlagCatalog.problems()` names a collision, a "Catalog problems" section above
+/// // the flags gives each one its own line, which VoiceOver reads as a warning.
 /// @State private var showsFlags = false
 ///
 /// var body: some View {

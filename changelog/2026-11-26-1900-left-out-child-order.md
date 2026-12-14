@@ -4,6 +4,6 @@
 
 - Feat: the debug screen copies the flags as launch arguments, names a skipped override and searches.
 - Feat: `FlagCatalog.expiring(within:asOf:)` and `FlagExpiry.daysLeft(within:asOf:)` name a flag near its day, which the row counts down.
-- Feat: a "Catalog problems" section warns of each collision `problems()` names, and twin flags keep their row identities through a search.
+- Feat: a "Catalog problems" section, named in the screen's comment, warns of each collision, and twin flags keep their rows through search.
 - Docs: FlagStore, the code view and the user journey list an off parent before the build and name the copied line.
 - Docs: requirements 0016 to 0021 name their acceptances and number their GIVEN, WHEN and THEN items, with no lowercase keyword inside a step.

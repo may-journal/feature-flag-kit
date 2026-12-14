@@ -2,6 +2,19 @@ import Foundation
 
 /// Answers what each flag is and where that came from. Precedence: availability, an off
 /// parent, launch argument, variable, user toggle, environment default, compiled default.
+///
+/// ```swift
+/// let flags = FlagStore.live()
+/// if flags[AppFlags.onThisDay] { showOnThisDay() }
+/// flags.set(true, for: AppFlags.onThisDay)   // the user's Settings toggle
+/// flags.reset(AppFlags.onThisDay)            // back to the default
+///
+/// // A launch argument `-flag.onThisDay YES` or a variable `FLAG_ON_THIS_DAY=YES` forces a
+/// // flag outside production. A toggle set to the default, or to nil, removes its key, so it
+/// // follows a later release's default. changes() streams the name of each flag whose toggle
+/// // changed, through any store over the same settings or straight in UserDefaults.
+/// // FlagEncoding spells each name, and a value is written as its flagText.
+/// ```
 public struct FlagStore: Sendable {
     /// The sources asked in order; the first that sets a flag wins. In production it holds
     /// only the user's settings, so no launch argument or variable forces a flag.

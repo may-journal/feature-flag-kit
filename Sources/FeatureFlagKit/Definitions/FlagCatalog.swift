@@ -2,6 +2,20 @@ import Foundation
 
 /// An app's list of flags. Each app keeps its own; the catalog answers
 /// questions about the whole list, such as which flags are past their expiry.
+///
+/// ```swift
+/// // The catalog is a collection, so a screen can list every flag and its title.
+/// // An app test keeps a flag from outstaying its expiry day, and another keeps flags from
+/// // colliding: problems() names flags that share a name, a settings key or an environment
+/// // variable, and a child whose parent the catalog leaves out.
+/// @Test func noFlagIsPastItsDay() {
+///     #expect(AppFlags.catalog.expired().map(\.name) == [])
+/// }
+///
+/// @Test func noFlagsCollide() {
+///     #expect(AppFlags.catalog.problems().map(\.description) == [])
+/// }
+/// ```
 public struct FlagCatalog: Sendable, RandomAccessCollection {
     /// Every flag, in the order the app listed them, each with its own title.
     public let flags: [any AnyFlag]

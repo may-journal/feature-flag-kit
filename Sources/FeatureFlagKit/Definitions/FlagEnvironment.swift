@@ -2,6 +2,25 @@ import Foundation
 
 /// Who sees a build: the developer, the team's testers, or everyone, as the app declares it.
 /// The name differs from SwiftUI's `Environment`, so an app can import both.
+///
+/// ```xml
+/// <!-- The system can't reliably tell a TestFlight build from an App Store one, so the app
+///      says which it is, through a build setting. -->
+/// <key>FeatureFlagEnvironment</key>
+/// <string>$(FLAG_ENVIRONMENT)</string>
+/// ```
+///
+/// ```yaml
+/// # XcodeGen project.yml: set FLAG_ENVIRONMENT per build configuration.
+/// settings:
+///   configs:
+///     Debug:
+///       FLAG_ENVIRONMENT: debug
+///     Beta:
+///       FLAG_ENVIRONMENT: internal
+///     Release:
+///       FLAG_ENVIRONMENT: production
+/// ```
 public enum FlagEnvironment: String, Sendable, Hashable, CaseIterable, CustomStringConvertible {
     /// A build from Xcode, on a simulator or the developer's own device.
     case debug

@@ -1,7 +1,7 @@
 import Foundation
 
-/// Answers what each flag is and where that came from. Precedence: availability, an off
-/// parent, launch argument, variable, user toggle, environment default, compiled default.
+/// Answers what each flag is and where that came from. Precedence: an off parent,
+/// availability, launch argument, variable, user toggle, environment default, compiled default.
 ///
 /// ```swift
 /// let flags = FlagStore.live()

@@ -2,7 +2,7 @@ import FeatureFlagKit
 import SwiftUI
 
 /// Names the build's environment, then lists each flag it ships with its value, layer and expiry
-/// day, plus "Copy launch arguments" and "Reset all". The app opens it however it likes, such as from a hidden gesture.
+/// day. "Copy launch arguments" and "Reset all" follow; the app opens it however it likes.
 ///
 /// ```swift
 /// // A Bool flag gets a toggle for the user's layer, which the row names "user setting".
@@ -10,8 +10,8 @@ import SwiftUI
 /// // Each control is disabled, with the reason, while a launch argument or environment
 /// // variable sets the flag. "Reset all" asks first, then clears every user setting.
 /// // "Copy launch arguments" copies each flag that differs from its compiled default as one
-/// // line, such as `-flag.gridColumns 5`, to paste into a scheme. `FlagStore.launchArguments(for:)`
-/// // returns the same arguments in code.
+/// // line, such as `-flag.gridColumns 5`, to paste into a scheme.
+/// // `FlagStore.launchArguments(for:)` returns the same arguments in code.
 /// @State private var showsFlags = false
 ///
 /// var body: some View {

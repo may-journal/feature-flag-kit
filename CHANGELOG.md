@@ -1,5 +1,21 @@
 # Changelog
 
+## [1.8.0](https://github.com/may-journal/feature-flag-kit/compare/v1.7.2...v1.8.0) (2026-12-14)
+
+
+### Features
+
+* **core:** name a flag near its expiry day ([#52](https://github.com/may-journal/feature-flag-kit/issues/52)) ([b281198](https://github.com/may-journal/feature-flag-kit/commit/b281198dbcd320edfea212e415c9ce00f2dd6b20))
+* **core:** name an override the store cannot read ([#45](https://github.com/may-journal/feature-flag-kit/issues/45)) ([9efe28a](https://github.com/may-journal/feature-flag-kit/commit/9efe28ac03927f7a6abc4016edb7d3c9e87784d9))
+* **ui:** copy the flags as launch arguments from the debug screen ([#44](https://github.com/may-journal/feature-flag-kit/issues/44)) ([9808945](https://github.com/may-journal/feature-flag-kit/commit/9808945e3cfad7d5820345d1e35ab5f1ff6b9c7c))
+* **ui:** search the debug screen's flags ([#51](https://github.com/may-journal/feature-flag-kit/issues/51)) ([9f73dd3](https://github.com/may-journal/feature-flag-kit/commit/9f73dd39a09bb120a39f1a2fbb2308efb2fa54f0))
+* **ui:** warn on the debug screen when flags collide ([#53](https://github.com/may-journal/feature-flag-kit/issues/53)) ([fddd097](https://github.com/may-journal/feature-flag-kit/commit/fddd09748ac188045150510e1cb6a4a0d25cca66))
+
+
+### Bug Fixes
+
+* **readme:** cut README text that readme-dedupe flags ([#77](https://github.com/may-journal/feature-flag-kit/issues/77)) ([08224a8](https://github.com/may-journal/feature-flag-kit/commit/08224a8b024c10a5aaae640f884578641c4a123b))
+
 ## [1.7.2](https://github.com/may-journal/feature-flag-kit/compare/v1.7.1...v1.7.2) (2026-11-27)
 
 

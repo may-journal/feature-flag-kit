@@ -26,6 +26,45 @@ extension AnyFlag {
 
 /// One flag, defined once: its name, compiled default, title, expiry day and environments.
 /// A flag with no expiry day is a permanent setting, which the expiry test never names.
+///
+/// ```swift
+/// enum AppFlags {
+///     // The toggle lives in UserDefaults under `flag.<name>`. `legacySettingsKey` keeps a key
+///     // an earlier release already wrote, so the user's choice carries over.
+///     static let onThisDay = Flag(
+///         "onThisDay", default: false, title: "On This Day",
+///         expires: FlagExpiry(year: 2027, month: 6, day: 1),
+///         legacySettingsKey: "beta.onThisDay")
+///
+///     static let catalog = FlagCatalog([onThisDay])
+/// }
+///
+/// // An enum with a String raw value becomes a value by declaring the conformance, and
+/// // settings store its raw value.
+/// enum SortOrder: String, FlagValue {
+///     case newest, oldest
+/// }
+///
+/// static let sortOrder = Flag(
+///     "sortOrder", default: SortOrder.newest, title: "Sort order",
+///     legacySettingsKey: "browse.sortOrder")
+///
+/// // A Bool flag can sit under a parent Bool flag, and reads on only while both are on.
+/// // While the parent is off, resolve returns off with FlagOrigin.parent, even over the
+/// // child's override, and changes() names the child when its parent changes. The child
+/// // keeps its own setting under its own key, which sync carries like any flag.
+/// static let suggestions = Flag("suggestions", default: true, title: "Use suggestions")
+/// static let daySuggestions = Flag(
+///     "daySuggestions", default: true, title: "For days", parent: suggestions)
+///
+/// // A flag ships in the environments it lists, every one when it lists none, and may start
+/// // at another value in one environment. Outside them it reads its compiled default, its
+/// // toggle hides, and a child under it reads off. The user's saved value stays, and sync
+/// // carries it. Environment gates what the user sees, never security or purchases.
+/// static let mentions = Flag(
+///     "mentions", default: false, title: "Mentions",
+///     availability: [.debug, .internal], environmentDefaults: [.debug: true])
+/// ```
 public struct Flag<Value: FlagValue>: AnyFlag {
     public let name: String
     public let defaultValue: Value

@@ -77,6 +77,46 @@ public enum FlagWriter: Sendable, Hashable {
 }
 
 /// One change to the user's own layer: the flag, its key, its new value and who wrote it.
+///
+/// ```swift
+/// // The kit holds no cloud code. userChanges(in:) and importUserValues(_:) are the two calls
+/// // a sync hook needs. Imports are marked .import, so the hook never sends them back.
+/// // This sketch uses iCloud key-value storage, which the app writes itself. At launch it
+/// // takes the values iCloud already holds, so an app that wants to push its local values
+/// // first does so before that pull.
+/// let flags = FlagStore.live()
+/// let cloud = NSUbiquitousKeyValueStore.default
+///
+/// // Send the app's own writes up.
+/// Task {
+///     for await change in flags.userChanges(in: AppFlags.catalog) where change.writer == .app {
+///         if let value = change.rawValue {
+///             cloud.set(value.propertyList, forKey: change.key)
+///         } else {
+///             cloud.removeObject(forKey: change.key)
+///         }
+///     }
+/// }
+///
+/// // Bring other devices' writes down, as imports.
+/// let keys = Set(AppFlags.catalog.map(\.settingsKey))
+/// func pull(_ changed: some Sequence<String>) {
+///     var values: [String: FlagRawValue?] = [:]
+///     for key in changed where keys.contains(key) {
+///         values[key] = cloud.object(forKey: key).flatMap(FlagRawValue.init(propertyList:))
+///     }
+///     flags.importUserValues(values)
+/// }
+/// NotificationCenter.default.addObserver(
+///     forName: NSUbiquitousKeyValueStore.didChangeExternallyNotification, object: cloud,
+///     queue: .main
+/// ) { note in
+///     pull(note.userInfo?[NSUbiquitousKeyValueStoreChangedKeysKey] as? [String] ?? [])
+/// }
+/// cloud.synchronize()
+/// // The notice reports only later changes, so take what iCloud holds now.
+/// pull(cloud.dictionaryRepresentation.keys)
+/// ```
 public struct FlagChange: Sendable, Hashable {
     /// The flag's name, as overrides spell it.
     public let name: String

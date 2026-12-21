@@ -1,5 +1,5 @@
 // swift-tools-version: 6.2
-// The core product. See docs/architecture/04-code.md#platforms for the versions it states.
+// The core product. It needs iOS 26 or macOS 26 and later, and Swift tools 6.2 build it in the Swift 6 language mode.
 import PackageDescription
 
 let package = Package(

@@ -248,10 +248,3 @@ Numbers on classes and letters on relationships match the callout table. See [02
 | KKK | `FlagCatalog` asks `FlagEncoding` for each flag's environment variable. | Two names that spell one variable are found. |
 | LLL | `FlagStore` lists the overrides it could not read as `FlagRejectedOverride`. | The next layer no longer answers in silence. |
 | MMM | `FlagRejectedOverride` names its layer with a `FlagOrigin`. | The debug screen says which layer was mistyped. |
-## Platforms
-
-iOS 26 and macOS 26 and later, built with Swift tools 6.2 in the Swift 6 language mode.
-
-## Tests
-
-`swift test` runs every requirement test on the Mac. The 0007 tests stand in a small app for `XCUIApplication`, which runs only in a UI test bundle. Each test owns one acceptance in [docs/requirements](../requirements/) and renders an example screen, or the debug screen, with [apple-ui-testing-library](https://github.com/may-journal/apple-ui-testing-library).

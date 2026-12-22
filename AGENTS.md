@@ -1,6 +1,6 @@
 # feature-flag-kit
 
-A Swift package, modules `FeatureFlagKit`, `FeatureFlagKitUI` and `FeatureFlagKitTesting`, that gives an app typed feature flags with user toggles and launch overrides. See [README.md](README.md) for the pitch and [Platforms](docs/architecture/04-code.md#platforms) for versions.
+A Swift package, modules `FeatureFlagKit`, `FeatureFlagKitUI` and `FeatureFlagKitTesting`, that gives an app typed feature flags with user toggles and launch overrides. See [README.md](README.md) for the pitch and [Package.swift](Package.swift) for versions.
 
 ## Rules
 
